@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: bookly
+    runtime: node
+    plan: free
+    region: ohio
+    rootDir: .
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 1h
+      - key: TRUST_PROXY_HOPS
+        value: "1"

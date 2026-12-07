@@ -1,0 +1,52 @@
+{
+  "name": "bookly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bookly online booking management system",
+  "type": "module",
+  "license": "ISC",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "^24.13.0",
+    "npm": "^11.6.2"
+  },
+  "scripts": {
+    "dev": "npm run build --workspace @bookly/shared && concurrently --kill-others --names shared,server,client \"npm run dev --workspace @bookly/shared\" \"npm run dev --workspace @bookly/server\" \"npm run dev --workspace @bookly/client\"",
+    "build": "npm run build --workspace @bookly/shared && npm run build --workspace @bookly/server && npm run build --workspace @bookly/client",
+    "start": "npm run start --workspace @bookly/server",
+    "test": "npm run build --workspace @bookly/shared && npm run db:generate && vitest run --exclude \"apps/server/tests/database/**\"",
+    "lint": "eslint .",
+    "typecheck": "npm run build --workspace @bookly/shared && npm run typecheck --workspace @bookly/server && npm run typecheck --workspace @bookly/client",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:db": "npm run build --workspace @bookly/shared && npm run db:migrate:test && npm run db:generate && vitest run --no-file-parallelism apps/server/tests/database",
+    "db:generate": "npm run db:generate --workspace @bookly/server",
+    "db:validate": "npm run db:validate --workspace @bookly/server",
+    "db:migrate": "npm run db:migrate --workspace @bookly/server",
+    "db:migrate:test": "npm run db:migrate:test --workspace @bookly/server",
+    "db:status": "npm run db:status --workspace @bookly/server",
+    "db:check": "npm run db:check --workspace @bookly/server",
+    "db:seed": "npm run db:seed --workspace @bookly/server",
+    "db:seed:demo": "npm run db:seed:demo --workspace @bookly/server",
+    "test:client": "npm run build --workspace @bookly/shared && vitest run apps/client/src/tests"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.0.0",
+    "prettier": "^3.6.2",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.57.0",
+    "vitest": "^4.1.0",
+    "@neon/config": "^1.14.17"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1"
+    }
+  }
+}
